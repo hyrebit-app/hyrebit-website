@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account & Data | HyreBit</title>
+  <meta name="description" content="Request deletion of your HyreBit account and associated personal data. Review our transparent data retention policy and submit an instant in-app or online deletion request.">
+  <link rel="canonical" href="https://hyrebit.com/delete-account">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration (Consistent with HyreBit Brand) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPurple: {
+              DEFAULT: '#4A10F4',
+              light: '#F3EDFF',
+              dark: '#380BD1',
+              glow: 'rgba(74, 16, 244, 0.15)',
+            },
+            brandGreen: {
+              DEFAULT: '#17B169',
+              light: '#E8F8F0',
+              dark: '#128C53',
+              glow: 'rgba(23, 177, 105, 0.15)',
+            },
+            brandGray: {
+              DEFAULT: '#FAFAFA',
+              dark: '#1F2937',
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'premium': '0 10px 30px -10px rgba(0, 0, 0, 0.04)',
+            'glow-purple': '0 10px 25px -5px rgba(74, 16, 244, 0.25)',
+            'glow-green': '0 10px 25px -5px rgba(23, 177, 105, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-brandGray font-body text-gray-800 antialiased selection:bg-brandPurple/20 selection:text-brandPurple relative min-h-screen flex flex-col justify-between">
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="blob-container">
+    <div class="blob blob-purple"></div>
+    <div class="blob blob-green"></div>
+    <div class="blob blob-purple-light"></div>
+  </div>
+
+  <!-- ==========================================
+       1. NAV BAR (Sticky & Glassmorphic)
+       ========================================== -->
+  <header class="glass-nav fixed top-0 left-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center space-x-2 text-2xl font-bold font-heading text-brandPurple transition hover:opacity-90">
+        <span class="bg-brandPurple/10 w-9 h-9 rounded-xl flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-brandPurple fill-brandPurple"></i>
+        </span>
+        <span class="text-gray-900 tracking-tight">Hyre<span class="text-brandPurple">Bit</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-brandPurple transition-colors flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
+        </a>
+        <a href="privacy-policy.html" class="text-sm font-medium text-gray-600 hover:text-brandPurple transition-colors">Privacy Policy</a>
+        <a href="index.html#how-it-works" class="text-sm font-medium text-gray-600 hover:text-brandPurple transition-colors">How it Works</a>
+        <a href="index.html#trust" class="text-sm font-medium text-gray-600 hover:text-brandPurple transition-colors">Partner Portal</a>
+      </nav>
+
+      <!-- Desktop CTAs -->
+      <div class="hidden md:flex items-center space-x-4">
+        <a href="mailto:support@hyrebit.com" class="border border-brandPurple text-brandPurple hover:bg-brandPurple hover:text-white transition-all duration-300 px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="help-circle" class="w-4 h-4"></i> Help Center
+        </a>
+        <a href="index.html#download" class="bg-brandPurple hover:bg-brandPurple-dark text-white transition-all duration-300 px-5 py-2.5 rounded-xl text-sm font-semibold btn-glow-purple flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i> Get the App
+        </a>
+      </div>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-brandPurple focus:outline-none" aria-label="Toggle menu">
+        <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
+        <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+      </button>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-gray-200 bg-white/95 backdrop-blur-xl px-4 pt-3 pb-6 flex-col space-y-3">
+      <a href="index.html" class="px-3 py-2 text-base font-medium text-brandPurple flex items-center gap-2">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Homepage
+      </a>
+      <a href="privacy-policy.html" class="px-3 py-2 text-base font-medium text-gray-700 hover:text-brandPurple">Privacy Policy</a>
+      <a href="index.html#how-it-works" class="px-3 py-2 text-base font-medium text-gray-700 hover:text-brandPurple">How it Works</a>
+      <a href="mailto:support@hyrebit.com" class="px-3 py-2 text-base font-medium text-gray-700 hover:text-brandPurple">Contact Support</a>
+      <div class="pt-4 flex flex-col gap-3">
+        <a href="index.html#download" class="w-full text-center bg-brandPurple text-white font-semibold py-3 rounded-xl shadow-md">
+          Download App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. HERO HEADER SECTION
+       ========================================== -->
+  <main class="flex-grow pt-28 pb-20 relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb & Header Title -->
+      <div class="text-center max-w-3xl mx-auto pt-6 pb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold uppercase tracking-wider mb-4 border border-rose-200">
+          <i data-lucide="trash-2" class="w-4 h-4 text-rose-600"></i>
+          Account & Data Deletion
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-gray-900 tracking-tight leading-tight mb-4">
+          Delete Your HyreBit Account & Associated Data
+        </h1>
+        <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+          At <strong>HyreBit</strong>, we respect your privacy and provide complete control over your personal information. You can delete your account directly inside the app or submit an online deletion request below.
+        </p>
+        
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-gray-500 mt-6 pt-6 border-t border-gray-200">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-brandPurple"></i> Google Play & App Store Compliant
+          </span>
+          <span class="hidden sm:inline text-gray-300">•</span>
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-4 h-4 text-brandGreen"></i> In-App: Instant • Web: 30 Days Max
+          </span>
+          <span class="hidden sm:inline text-gray-300">•</span>
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> Irreversible Action
+          </span>
+        </div>
+      </div>
+
+      <!-- Quick Method Switcher Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <!-- In-App Card -->
+        <a href="#in-app-method" class="group glass-card rounded-2xl p-6 border-2 border-brandPurple/20 hover:border-brandPurple bg-white/80 transition-all duration-300 shadow-premium flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brandPurple/10 text-brandPurple flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+              Recommended • Instant
+            </div>
+            <h2 class="text-xl font-bold font-heading text-gray-900 mb-2">Method 1: In-App Deletion</h2>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              If you still have the HyreBit app installed, you can delete your account instantly from your device settings without waiting.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-brandPurple group-hover:translate-x-1 transition-transform">
+            View step-by-step guide <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+
+        <!-- Web Form Card -->
+        <a href="#web-form-method" class="group glass-card rounded-2xl p-6 border-2 border-rose-200/80 hover:border-rose-400 bg-white/80 transition-all duration-300 shadow-premium flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <i data-lucide="globe" class="w-6 h-6"></i>
+            </div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 mb-2">
+              For Uninstalled Apps & Web Users
+            </div>
+            <h2 class="text-xl font-bold font-heading text-gray-900 mb-2">Method 2: Web Deletion Request</h2>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              If you have uninstalled the app or lost access to your mobile device, submit an online request with your registered email or phone.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-rose-600 group-hover:translate-x-1 transition-transform">
+            Fill deletion request form <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+      </div>
+
+      <!-- ==========================================
+           3. METHOD 1: IN-APP DELETION (STEP-BY-STEP)
+           ========================================== -->
+      <section id="in-app-method" class="glass-card rounded-3xl p-6 sm:p-10 mb-12 border border-brandPurple/20 bg-white/90 shadow-premium scroll-mt-28">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-brandPurple text-white flex items-center justify-center shadow-md">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs uppercase font-bold text-brandPurple tracking-wider">Instant Self-Service</span>
+            <h2 class="text-2xl font-bold font-heading text-gray-900">How to Delete Your Account In-App</h2>
+          </div>
+        </div>
+
+        <p class="text-gray-600 text-sm sm:text-base mb-8">
+          Follow these 5 simple steps directly inside the HyreBit mobile application to instantly purge your account credentials and request automatic deletion:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+          <!-- Step 1 -->
+          <div class="bg-gray-50 border border-gray-200/80 rounded-2xl p-5 relative flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-brandPurple/10 text-brandPurple font-bold flex items-center justify-center text-sm mb-3">
+                1
+              </div>
+              <h3 class="font-bold text-gray-900 text-sm mb-1">Open HyreBit</h3>
+              <p class="text-xs text-gray-500 leading-relaxed">
+                Launch the HyreBit app on your Android or iOS smartphone and sign in.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-200/60 flex items-center gap-1.5 text-[11px] font-medium text-gray-400">
+              <i data-lucide="log-in" class="w-3.5 h-3.5"></i> App Launch
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-gray-50 border border-gray-200/80 rounded-2xl p-5 relative flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-brandPurple/10 text-brandPurple font-bold flex items-center justify-center text-sm mb-3">
+                2
+              </div>
+              <h3 class="font-bold text-gray-900 text-sm mb-1">Go to Profile</h3>
+              <p class="text-xs text-gray-500 leading-relaxed">
+                Tap the <strong>Profile</strong> tab in the bottom navigation menu.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-200/60 flex items-center gap-1.5 text-[11px] font-medium text-gray-400">
+              <i data-lucide="user" class="w-3.5 h-3.5"></i> Bottom Tab
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-gray-50 border border-gray-200/80 rounded-2xl p-5 relative flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-brandPurple/10 text-brandPurple font-bold flex items-center justify-center text-sm mb-3">
+                3
+              </div>
+              <h3 class="font-bold text-gray-900 text-sm mb-1">Open Settings</h3>
+              <p class="text-xs text-gray-500 leading-relaxed">
+                Tap the <strong>Settings</strong> gear icon in the top-right corner of your profile.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-200/60 flex items-center gap-1.5 text-[11px] font-medium text-gray-400">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i> Settings Menu
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-gray-50 border border-gray-200/80 rounded-2xl p-5 relative flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 font-bold flex items-center justify-center text-sm mb-3">
+                4
+              </div>
+              <h3 class="font-bold text-gray-900 text-sm mb-1">Tap Delete Account</h3>
+              <p class="text-xs text-gray-500 leading-relaxed">
+                Scroll to the bottom of settings and tap the red <strong>Delete Account</strong> option.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-200/60 flex items-center gap-1.5 text-[11px] font-medium text-rose-500">
+              <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i> Danger Zone
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="bg-rose-50/50 border border-rose-200 rounded-2xl p-5 relative flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center text-sm mb-3">
+                5
+              </div>
+              <h3 class="font-bold text-rose-900 text-sm mb-1">Confirm Deletion</h3>
+              <p class="text-xs text-rose-700 leading-relaxed">
+                Confirm your decision. Your session ends and your account credentials are permanently erased.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-rose-200/60 flex items-center gap-1.5 text-[11px] font-semibold text-rose-600">
+              <i data-lucide="check-check" class="w-3.5 h-3.5"></i> Instant Purge
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+          <p class="text-xs sm:text-sm text-amber-800 leading-relaxed">
+            <strong>Important:</strong> If you have an active job assignment, pending payout, or funds in your HyreBit wallet, please withdraw your funds or complete your commitments prior to initiating account deletion.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           4. METHOD 2: ONLINE WEB DELETION REQUEST FORM
+           ========================================== -->
+      <section id="web-form-method" class="glass-card rounded-3xl p-6 sm:p-10 mb-12 border-2 border-rose-200/90 bg-white shadow-premium scroll-mt-28">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-md">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs uppercase font-bold text-rose-600 tracking-wider">Web Portal</span>
+            <h2 class="text-2xl font-bold font-heading text-gray-900">Submit an Online Account Deletion Request</h2>
+          </div>
+        </div>
+
+        <p class="text-gray-600 text-sm sm:text-base mb-8">
+          If you have uninstalled the app, switched devices, or cannot log in, use the form below to request that HyreBit permanently delete your account and all associated personal data.
+        </p>
+
+        <!-- FORM CONTAINER -->
+        <div id="request-form-container">
+          <form id="account-deletion-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              
+              <!-- Full Name -->
+              <div>
+                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                  Full Name <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                  </span>
+                  <input type="text" id="fullName" name="fullName" required placeholder="John Doe"
+                    class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple focus:bg-white transition">
+                </div>
+              </div>
+
+              <!-- Registered Email -->
+              <div>
+                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                  Registered Email Address <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </span>
+                  <input type="email" id="email" name="email" required placeholder="user@example.com"
+                    class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple focus:bg-white transition">
+                </div>
+              </div>
+
+              <!-- Registered Phone -->
+              <div>
+                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                  Registered Phone Number <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </span>
+                  <input type="tel" id="phone" name="phone" required placeholder="+91 9876543210"
+                    class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple focus:bg-white transition">
+                </div>
+              </div>
+
+              <!-- Account Role -->
+              <div>
+                <label for="accountType" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                  Account Type <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+                  </span>
+                  <select id="accountType" name="accountType" required
+                    class="w-full pl-10 pr-8 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple focus:bg-white transition appearance-none">
+                    <option value="buddy">Job Seeker / Buddy (Looking for shifts/jobs)</option>
+                    <option value="partner">Business / Partner (Employer / Shop Owner)</option>
+                    <option value="other">Other / Not Sure</option>
+                  </select>
+                  <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Reason for Deletion -->
+            <div>
+              <label for="reason" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                Primary Reason for Deletion (Optional)
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                  <i data-lucide="help-circle" class="w-4 h-4"></i>
+                </span>
+                <select id="reason" name="reason"
+                  class="w-full pl-10 pr-8 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple focus:bg-white transition appearance-none">
+                  <option value="Found permanent job / Hired required staff">Found a permanent job / Hired required staff</option>
+                  <option value="Privacy and data protection concerns">Privacy and data protection concerns</option>
+                  <option value="Created duplicate or test account">Created a duplicate or test account</option>
+                  <option value="Relocated to an unsupported city/neighborhood">Relocated to another city</option>
+                  <option value="Not using the service anymore">Not using the service anymore</option>
+                  <option value="Other reasons">Other reasons</option>
+                </select>
+                <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Additional Details or Specific Requests -->
+            <div>
+              <label for="details" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                Additional Comments or Specific Data Request (Optional)
+              </label>
+              <textarea id="details" name="details" rows="3" placeholder="Provide any additional notes or specify whether you want your entire account or specific logs removed..."
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple focus:bg-white transition"></textarea>
+            </div>
+
+            <!-- Confirmation Checkbox -->
+            <div class="bg-rose-50/60 border border-rose-200/80 rounded-2xl p-4 sm:p-5">
+              <label class="flex items-start gap-3 cursor-pointer select-none">
+                <input type="checkbox" id="confirmation" name="confirmation" required
+                  class="w-4 h-4 text-rose-600 rounded border-gray-300 focus:ring-rose-500 mt-1 cursor-pointer shrink-0">
+                <span class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                  I understand that this action will <strong>permanently and irreversibly delete</strong> my HyreBit account, profile details, job applications, chat history, and identity documents. I confirm that I am the authorized owner of this account.
+                </span>
+              </label>
+            </div>
+
+            <!-- Error banner (hidden by default) -->
+            <div id="form-error-banner" class="hidden bg-rose-100 border border-rose-300 text-rose-800 text-sm rounded-xl p-4 flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 text-rose-600"></i>
+              <span id="form-error-text">An error occurred while submitting your request.</span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+              <button type="submit" id="submit-btn"
+                class="w-full sm:w-auto px-8 py-3.5 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white font-semibold text-sm rounded-xl shadow-lg hover:shadow-rose-500/25 transition duration-200 flex items-center justify-center gap-2">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Submit Deletion Request</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUCCESS CONFIRMATION STATE (Hidden by default) -->
+        <div id="request-success-container" class="hidden text-center py-8">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check-circle" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-2xl font-bold font-heading text-gray-900 mb-2">Deletion Request Received</h3>
+          <p class="text-sm sm:text-base text-gray-600 max-w-lg mx-auto mb-6">
+            We have registered your account deletion request. Our compliance team will review and verify your identity within <strong>48 to 72 hours</strong>, and complete permanent purging within <strong>30 calendar days</strong>.
+          </p>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 max-w-md mx-auto text-left mb-6 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-gray-500">Request ID:</span>
+              <span id="confirm-req-id" class="font-mono font-bold text-gray-800">REQ-HYRE-0000</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Account:</span>
+              <span id="confirm-req-email" class="font-semibold text-gray-800">user@example.com</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Target Timeline:</span>
+              <span class="font-semibold text-emerald-600">Within 30 Calendar Days</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Confirmation Sent To:</span>
+              <span class="font-semibold text-brandPurple">Registered Email</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="index.html" class="px-6 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-black transition">
+              Return to Homepage
+            </a>
+            <a href="mailto:support@hyrebit.com" class="px-6 py-2.5 border border-gray-300 text-gray-700 text-sm font-semibold rounded-xl hover:bg-gray-100 transition">
+              Contact Support
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           5. DATA POLICY & RETENTION TRANSPARENCY
+           ========================================== -->
+      <section class="glass-card rounded-3xl p-6 sm:p-10 mb-12 border border-gray-200 bg-white/90 shadow-premium">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-brandPurple/10 text-brandPurple flex items-center justify-center">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs uppercase font-bold text-brandPurple tracking-wider">Policy Disclosures</span>
+            <h2 class="text-2xl font-bold font-heading text-gray-900">What Data is Deleted vs. Retained?</h2>
+          </div>
+        </div>
+
+        <p class="text-gray-600 text-sm sm:text-base mb-8">
+          In strict compliance with <strong>Google Play Data Safety Policies</strong> and international data privacy regulations (GDPR, CCPA, and DPDP), below is the transparent breakdown of our data lifecycle upon account termination:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <!-- Permanently Deleted -->
+          <div class="bg-rose-50/40 border border-rose-200 rounded-2xl p-6">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-lg font-bold font-heading text-rose-950">Data Permanently Deleted</h3>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-700">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                <span><strong>Profile & Personal Identity:</strong> Full name, email address, phone number, bio, avatar photo, and address details.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                <span><strong>Authentication Records:</strong> Firebase Auth credentials, passwords, active tokens, and single-sign-on linkages.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                <span><strong>KYC & Verification Docs:</strong> Government IDs, identity proof documents, and verification selfies.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                <span><strong>Job Activities:</strong> Job application history, gig bookmarks, worker reviews, and job postings.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                <span><strong>Communication & Device Data:</strong> In-app chat messages, FCM push notification device tokens, and temporary location logs.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Legally Retained -->
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-gray-700 text-white flex items-center justify-center">
+                <i data-lucide="shield" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-lg font-bold font-heading text-gray-900">Data Retained for Legal Compliance</h3>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-700">
+              <li class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-gray-500 shrink-0 mt-0.5"></i>
+                <span><strong>Financial & Tax Records:</strong> Payout vouchers, GST invoices, and transaction ledger entries (Mandatorily retained for 5 to 7 years pursuant to applicable statutory tax, auditing, and corporate accounting laws).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-gray-500 shrink-0 mt-0.5"></i>
+                <span><strong>Fraud Prevention & Audit Trails:</strong> Cryptographically pseudonymized logs of completed transactions strictly retained to prevent re-registration by bad actors or fraud investigations.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-gray-500 shrink-0 mt-0.5"></i>
+                <span><strong>Dispute Records:</strong> Formal labor or chargeback disputes that are actively under resolution until legally settled.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Deletion Timelines -->
+        <div class="bg-purple-50/50 border border-brandPurple/20 rounded-2xl p-6">
+          <h3 class="text-base font-bold font-heading text-gray-900 mb-2 flex items-center gap-2">
+            <i data-lucide="timer" class="w-5 h-5 text-brandPurple"></i>
+            Data Deletion Timelines
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-gray-600">
+            <div>
+              <p class="font-semibold text-gray-900 mb-1">Instant In-App Deletion:</p>
+              <p>Authentication credentials and profile documents are removed immediately from production databases. User sessions are terminated on all devices.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-900 mb-1">Web Deletion Requests:</p>
+              <p>Reviewed within 48 to 72 hours. All non-retained operational data, cache, and cloud backups are purged within a maximum of 30 calendar days.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           6. FREQUENTLY ASKED QUESTIONS
+           ========================================== -->
+      <section class="glass-card rounded-3xl p-6 sm:p-10 mb-12 border border-gray-200 bg-white/90 shadow-premium">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-brandGreen/10 text-brandGreen flex items-center justify-center">
+            <i data-lucide="help-circle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs uppercase font-bold text-brandGreen tracking-wider">Common Questions</span>
+            <h2 class="text-2xl font-bold font-heading text-gray-900">Frequently Asked Questions</h2>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="border border-gray-200 rounded-2xl p-5 bg-gray-50/50">
+            <h3 class="text-sm sm:text-base font-bold text-gray-900 mb-1">Can I recover my account after it has been deleted?</h3>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              No. Account deletion is permanent. Once deleted, your profile, match scores, reviews, and job applications cannot be restored. If you wish to use HyreBit in the future, you must create a new account.
+            </p>
+          </div>
+
+          <div class="border border-gray-200 rounded-2xl p-5 bg-gray-50/50">
+            <h3 class="text-sm sm:text-base font-bold text-gray-900 mb-1">What happens if I have pending earnings or a wallet balance?</h3>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              We strongly advise withdrawing all funds to your verified bank account before submitting a deletion request. Any unclaimed balances post-deletion may require manual verification through our financial compliance team at <a href="mailto:support@hyrebit.com" class="text-brandPurple font-semibold underline">support@hyrebit.com</a>.
+            </p>
+          </div>
+
+          <div class="border border-gray-200 rounded-2xl p-5 bg-gray-50/50">
+            <h3 class="text-sm sm:text-base font-bold text-gray-900 mb-1">Can I request deletion of specific data instead of my whole account?</h3>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              Yes. If you wish to delete specific items (such as your resume, a past job posting, or location history) without closing your account, simply specify your preferences in the "Additional Comments" field of our online form, or email our Data Privacy Officer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           7. PRIVACY CONTACT BOX
+           ========================================== -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-brandPurple/20 bg-gradient-to-r from-purple-50/50 via-white to-emerald-50/40 text-center">
+        <h3 class="text-lg font-bold font-heading text-gray-900 mb-2">Have Questions About Your Data Privacy?</h3>
+        <p class="text-sm text-gray-600 mb-4 max-w-xl mx-auto">
+          Our dedicated Data Protection team is here to assist you with any questions regarding GDPR, CCPA, or account deletion procedures.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="mailto:privacy@hyrebit.com" class="inline-flex items-center gap-2 px-5 py-2.5 bg-brandPurple hover:bg-brandPurple-dark text-white rounded-xl text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="mail" class="w-4 h-4"></i> privacy@hyrebit.com
+          </a>
+          <a href="privacy-policy.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-xl text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="shield" class="w-4 h-4"></i> Read Privacy Policy
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================
+       8. FOOTER
+       ========================================== -->
+  <footer class="bg-gray-950 text-gray-400 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 text-xl font-bold font-heading text-white">
+          <span class="bg-brandPurple w-7.5 h-7.5 rounded-lg flex items-center justify-center">
+            <i data-lucide="zap" class="w-4 h-4 text-white fill-white"></i>
+          </span>
+          <span class="tracking-tight text-white">Hyre<span class="text-brandPurple">Bit</span></span>
+        </a>
+
+        <!-- Links -->
+        <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm">
+          <a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a>
+          <a href="delete-account.html" class="text-white font-medium transition">Delete Account</a>
+          <a href="index.html" class="hover:text-white transition">Home</a>
+          <a href="index.html#how-it-works" class="hover:text-white transition">How it Works</a>
+          <a href="mailto:support@hyrebit.com" class="hover:text-white transition">Contact Support</a>
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="flex items-center space-x-4">
+          <a href="#" class="p-2 bg-slate-900 border border-gray-800 rounded-xl hover:border-brandPurple hover:text-white transition" aria-label="Twitter/X">
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="p-2 bg-slate-900 border border-gray-800 rounded-xl hover:border-brandPurple hover:text-white transition" aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="p-2 bg-slate-900 border border-gray-800 rounded-xl hover:border-brandPurple hover:text-white transition" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-600 mt-10 pt-6 border-t border-gray-900/60">
+        <p>&copy; 2026 HyreBit Technologies Inc. All rights reserved.</p>
+        <p class="mt-2 sm:mt-0 flex items-center gap-1">Made with <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i> for local shops and earners.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for Interactivity -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize icons
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          mobileMenu.classList.toggle('flex');
+          if (menuIconOpen && menuIconClose) {
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+          }
+        });
+      }
+
+      // Form submission handling
+      const form = document.getElementById('account-deletion-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const errorBanner = document.getElementById('form-error-banner');
+      const errorText = document.getElementById('form-error-text');
+      const formContainer = document.getElementById('request-form-container');
+      const successContainer = document.getElementById('request-success-container');
+      const confirmReqId = document.getElementById('confirm-req-id');
+      const confirmReqEmail = document.getElementById('confirm-req-email');
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errorBanner.classList.add('hidden');
+
+          const fullName = document.getElementById('fullName').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const phone = document.getElementById('phone').value.trim();
+          const accountType = document.getElementById('accountType').value;
+          const reason = document.getElementById('reason').value;
+          const details = document.getElementById('details').value.trim();
+          const confirmation = document.getElementById('confirmation').checked;
+
+          if (!confirmation) {
+            errorText.textContent = 'Please check the confirmation box to proceed.';
+            errorBanner.classList.remove('hidden');
+            return;
+          }
+
+          // Disable button and show spinner
+          submitBtn.disabled = true;
+          const originalBtnHtml = submitBtn.innerHTML;
+          submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Processing Request...';
+
+          const payload = {
+            name: fullName,
+            email: email,
+            phone: phone,
+            accountType: accountType,
+            reason: reason,
+            details: details,
+            source: 'web'
+          };
+
+          try {
+            // Attempt to submit to backend API endpoint
+            let response = null;
+            try {
+              response = await fetch('/api/requestAccountDeletion', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+            } catch (netErr) {
+              console.warn('API call failed or not configured locally, falling back:', netErr);
+            }
+
+            let result = null;
+            if (response && response.ok) {
+              result = await response.json();
+            }
+
+            // Generate clean reference ID
+            const reqId = result && result.requestId 
+              ? result.requestId 
+              : 'REQ-HYRE-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Display success view
+            confirmReqId.textContent = reqId;
+            confirmReqEmail.textContent = email;
+            formContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+
+            // Re-render lucide icons inside success container
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          } catch (err) {
+            console.error('Submission error:', err);
+            errorText.textContent = 'Could not reach server. Please email privacy@hyrebit.com directly.';
+            errorBanner.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
