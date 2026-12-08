@@ -16,6 +16,10 @@
     {
       "source": "/terms",
       "destination": "/terms-of-service.html"
+    },
+    {
+      "source": "/academic-projects",
+      "destination": "/academic-projects.html"
     }
   ]
 }
