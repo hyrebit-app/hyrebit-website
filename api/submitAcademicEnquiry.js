@@ -58,7 +58,11 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     const firestoreCfg = await fetchPublicConfigFromFirestore();
-    const rawWa = (process.env.HYREBIT_WHATSAPP_NUMBER || firestoreCfg.whatsappNumber || '').replace(/\D/g, '');
+    const rawWa = (
+      process.env.HYREBIT_WHATSAPP_NUMBER ||
+      firestoreCfg.whatsappNumber ||
+      '918590597705'
+    ).replace(/\D/g, '');
     return res.status(200).json({
       whatsappNumber: rawWa,
       whatsappConfigured: rawWa.length >= 10,

@@ -8,7 +8,7 @@
  * Leave empty ('') when no verified business number is configured yet.
  */
 window.HYREBIT_ACADEMIC_CONFIG = {
-  whatsappNumber: '', // PLACEHOLDER: Replace with verified HyreBit business WhatsApp number (e.g. '91XXXXXXXXXX')
+  whatsappNumber: '918590597705', // Official HyreBit business WhatsApp number (+91 8590597705)
   enquiryEndpoint: '/api/submitAcademicEnquiry',
 };
 
