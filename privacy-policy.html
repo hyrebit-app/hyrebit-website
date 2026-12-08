@@ -280,10 +280,10 @@
                     A. For Job Seekers & Gig Earners
                   </h3>
                   <ul class="list-disc list-inside mt-2 space-y-1.5 text-sm text-gray-600">
-                    <li><strong>Account Basics:</strong> Full name, verified mobile phone number, and optional email address.</li>
+                    <li><strong>Account Basics &amp; KYC Verification:</strong> Full name, verified mobile number, optional email, date of birth, selfie/government ID images, masked ID reference (e.g., <code>XXXX-XXXX-1234</code>), and&mdash;for <strong>Minor Buddies (16&ndash;17)</strong>&mdash;parent/legal guardian name, relationship, mobile number, parental consent confirmation, and guardian ID proof.</li>
                     <li><strong>Profile & Qualifications:</strong> Skills (e.g., Barista, Cashier, Inventory), spoken languages, availability preferences, and prior work experience.</li>
-                    <li><strong>Application History:</strong> Gigs applied for, accepted shifts, clock-in timestamps, and shop ratings.</li>
-                    <li><strong>Payout Information:</strong> Bank account, UPI ID, or digital wallet details necessary to process direct wage payouts.</li>
+                    <li><strong>Application History &amp; Reliability:</strong> Gigs applied for, accepted shifts, clock-in timestamps, shop ratings, and reliability strike/cooldown status.</li>
+                    <li><strong>Direct Settlement Details:</strong> Your UPI ID or bank details shared to enable direct Partner-to-Buddy shift wage payments.</li>
                   </ul>
                 </div>
 
@@ -339,7 +339,7 @@
                     <i data-lucide="clock" class="w-4 h-4"></i> Geofence Shift Verification
                   </h4>
                   <p class="text-xs text-gray-600 leading-relaxed">
-                    Used during confirmed work shifts to verify shift arrival and enable instantaneous wage release upon completion.
+                    Used during confirmed work shifts to verify shift arrival and support transparent direct settlement upon completion.
                   </p>
                 </div>
               </div>
@@ -414,7 +414,7 @@
               <ul class="space-y-3 pt-1 text-sm text-gray-600">
                 <li class="flex items-start gap-2.5">
                   <i data-lucide="check-circle-2" class="w-4 h-4 text-brandPurple flex-shrink-0 mt-1"></i>
-                  <span><strong>Between Job Seekers & Verified Employers:</strong> When an earner submits a job application, their contact name, phone, listed skills, and distance are transmitted to the verified employer to review the hiring request.</span>
+                  <span><strong>Between Job Seekers & Verified Employers:</strong> When an earner submits a job application, their contact name, phone, listed skills, distance, and&mdash;for Minor Buddies (16&ndash;17)&mdash;emergency guardian contact details are transmitted to the verified employer for safety and hiring coordination.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <i data-lucide="check-circle-2" class="w-4 h-4 text-brandPurple flex-shrink-0 mt-1"></i>
@@ -466,13 +466,13 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
                 <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-100 text-center">
                   <i data-lucide="shield" class="w-6 h-6 text-brandPurple mx-auto mb-2"></i>
-                  <h4 class="text-xs font-bold text-gray-900 uppercase">256-Bit TLS Encryption</h4>
-                  <p class="text-[11px] text-gray-500 mt-1">All data transmitted between mobile devices and servers is encrypted in transit.</p>
+                  <h4 class="text-xs font-bold text-gray-900 uppercase">TLS + Keystore Encryption</h4>
+                  <p class="text-[11px] text-gray-500 mt-1">HTTPS/TLS in transit (cleartext blocked) and Android Keystore encrypted local cache.</p>
                 </div>
                 <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-100 text-center">
                   <i data-lucide="key" class="w-6 h-6 text-brandGreen mx-auto mb-2"></i>
-                  <h4 class="text-xs font-bold text-gray-900 uppercase">Role-Based Access</h4>
-                  <p class="text-[11px] text-gray-500 mt-1">Strict internal least-privilege policies protect stored databases and payment tokens.</p>
+                  <h4 class="text-xs font-bold text-gray-900 uppercase">Masked &amp; Hashed IDs</h4>
+                  <p class="text-[11px] text-gray-500 mt-1">Aadhaar numbers are masked (XXXX-XXXX-1234) and deduplicated via SHA-256 hashes.</p>
                 </div>
                 <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-100 text-center">
                   <i data-lucide="badge-check" class="w-6 h-6 text-brandPurple mx-auto mb-2"></i>
@@ -533,7 +533,7 @@
             </div>
             <div class="text-gray-700 leading-relaxed space-y-4 text-sm sm:text-base">
               <p>
-                HyreBit is strictly designed for individuals who have reached the legal working age in their relevant jurisdiction (minimum 18 years of age, or 16+ where legally permitted by local labor frameworks with parental consent). We do not knowingly collect personal information from children under 16. If we discover an account registered by an ineligible minor, it will be promptly suspended and deleted.
+                HyreBit strictly prohibits registration by anyone under 16 years of age. Individuals aged <strong>16&ndash;17 (Minor Buddies)</strong> may participate only with explicit parental consent, a distinct parent/legal guardian phone number, guardian government ID verification, and automated safeguards blocking night hours (7:00 PM &ndash; 6:00 AM) and shifts exceeding 6 hours/day. Any account registered with falsified age or guardian details is promptly suspended and deleted.
               </p>
             </div>
           </section>
